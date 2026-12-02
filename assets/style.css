@@ -834,3 +834,22 @@ h1,h2,h3,.display{font-family:system-ui,sans-serif;text-transform:none;letter-sp
 .sidebar .foot .id-tag{color:#d5e0e8;border-color:#8497a5;background:transparent}
 .sidebar .foot .id-tag b{color:white}
 @media(max-width:600px){.content{padding-inline:14px}.demo-banner{padding-inline:14px}.topbar{padding-inline:14px}.topbar-left h1{font-size:16px}}
+
+/* ERO original colour palette; layout unchanged */
+:root:not([data-theme="dark"]){  --ink:        #1c1b19;
+  --paper:      #eee9df;
+  --paper-2:    #e3ddcf;
+  --card:       #fffdf8;
+  --steel:      #232f36;
+  --steel-2:    #34434c;
+  --steel-3:    #4a5b64;
+  --amber:      #f0a63a;
+  --amber-dark: #c9821f;
+  --rust:       #b6452e;
+  --rust-bg:    #f8e6df;
+  --moss:       #4c7a56;
+  --moss-bg:    #e6efe4;
+  --line:       rgba(28,27,25,.14);
+  --line-soft:  rgba(28,27,25,.08);}
+html:not([data-theme="dark"]) body{background-color:var(--paper);background-image:radial-gradient(circle at 1px 1px,rgba(28,27,25,.05) 1px,transparent 0);background-size:22px 22px}
+html:not([data-theme="dark"]) .sidebar .nav .sec-label{color:#7d8b8c}
