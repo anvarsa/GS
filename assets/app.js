@@ -102,9 +102,9 @@ function renderSidebar(role, activeKey){
     </nav>
     <div class="foot">
       <div class="id-tag" style="margin-bottom:10px;font-size:10px">${ic('id')}<b>${meta.name}</b></div>
-      <a href="index.html">${ic('home')} Demo bosh sahifasi</a>
-      <label for="demoRole" class="demo-role-label">Demo rolini almashtirish</label>
-      <select id="demoRole" aria-label="Demo rolini almashtirish">${Object.entries(ROLE_META).map(([key,value])=>`<option value="${key}" ${key===role?'selected':''}>${value.label}</option>`).join('')}</select>
+      <a href="index.html">${ic('home')} Bosh sahifa</a>
+      <label for="demoRole" class="demo-role-label">Rolni almashtirish</label>
+      <select id="demoRole" aria-label="Rolni almashtirish">${Object.entries(ROLE_META).map(([key,value])=>`<option value="${key}" ${key===role?'selected':''}>${value.label}</option>`).join('')}</select>
     </div>
   </aside>`;
   return html;
@@ -157,7 +157,6 @@ function mountShell(role, activeKey, title, sub){
   // topbar
   document.getElementById('topbarSlot').outerHTML = renderTopbar(title, sub);
 
-  document.getElementById('topbar').insertAdjacentHTML('afterend','<div class="demo-banner"><strong>DEMO</strong> Namunaviy ma’lumotlar · haqiqiy xodim ma’lumotlarini kiritmang. Amallar serverga yuborilmaydi.</div>');
   const sidebar  = document.getElementById('sidebar');
   const overlay  = document.getElementById('sidebarOverlay');
   const menuBtn  = document.getElementById('menuBtn');
