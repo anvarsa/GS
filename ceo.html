@@ -147,13 +147,14 @@
 </div>
 
 <script src="assets/data.js"></script>
-<script src="assets/app.js"></script>
+<script src="assets/app.js"></script><script src="assets/qn.js"></script><script src="assets/payroll.js"></script>
 <script>
 mountShell('ceo','dash','Boshqaruv paneli',"To'liq nazorat · 4 brigada · Rustam Mahmudov");
 
 /* KPI */
-const idle = WORKERS.filter(w=>w.holat==='nofaol');
-document.getElementById('stWorkers').textContent = WORKERS.length;
+const ceoWorkers=GSPay.workers().map(w=>({...w,passport:w.pas||'',brigade:w.brig,holat:w.st,qarz:GSPay.calc(GSPay.load(),w.id,GSPay.today().slice(0,7)).remaining,sertifikat:{muddat:w.steps?.sert?.muddat||'2026-01-01'},patent:{muddat:w.steps?.patent?.muddat||w.nextPay||'2026-01-01'},royxat:{muddat:w.steps?.royxat?.muddat||'2026-01-01'}}));
+const idle = ceoWorkers.filter(w=>w.holat==='nofaol');
+document.getElementById('stWorkers').textContent = ceoWorkers.length;
 document.getElementById('stBeton').textContent = BRIGADES.reduce((s,b)=>s+b.m3,0)+' m³';
 document.getElementById('stIdle').textContent = idle.length;
 
@@ -181,7 +182,7 @@ document.getElementById('archBody').innerHTML = ARCHIVE_MONTHS.map(m => `
   </tr>`).join('');
 
 /* ---- WORKER RATING ---- */
-const withDays = WORKERS.map((w,i) => ({...w, days: 18 - (i % 5)}));
+const withDays = ceoWorkers.map(w => ({...w, days:GSPay.calc(GSPay.load(),w.id,GSPay.today().slice(0,7)).days}));
 const topW = [...withDays].sort((a,b)=>b.days-a.days).slice(0,8);
 document.getElementById('topWorkers').innerHTML = topW.map((w,i) => `
   <tr>
@@ -189,7 +190,7 @@ document.getElementById('topWorkers').innerHTML = topW.map((w,i) => `
     <td>
       <div style="display:flex;align-items:center;gap:8px">
         <div class="avatar sm" style="background:${avatarColor(w.id)}">${initials(w.ism,w.fam)}</div>
-        ${w.ism} ${w.fam}
+        <a href="ishchi.html?id=${encodeURIComponent(w.id)}&from=ceo">${w.ism} ${w.fam}</a>
       </div>
     </td>
     <td style="font-size:12px;color:var(--steel-3)">${brigName(w.brigade).replace(' brigadasi','')}</td>
@@ -203,7 +204,7 @@ document.getElementById('idleList').innerHTML = idle.length
   <div class="idle-row" style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line-soft)">
     <div class="avatar sm" style="background:${avatarColor(w.id)}">${initials(w.ism,w.fam)}</div>
     <div style="flex:1">
-      <div style="font-weight:600;font-size:13px">${w.ism} ${w.fam}</div>
+      <div style="font-weight:600;font-size:13px"><a href="ishchi.html?id=${encodeURIComponent(w.id)}&from=ceo">${w.ism} ${w.fam}</a></div>
       <div style="font-size:11.5px;color:var(--steel-3)">${brigName(w.brigade)}</div>
     </div>
     <span class="chip danger" style="font-size:10px"><span class="dot"></span>Nofaol</span>
@@ -211,7 +212,7 @@ document.getElementById('idleList').innerHTML = idle.length
   : '<div class="empty" style="margin:14px">Nofaol ishchi yo\'q ✓</div>';
 
 /* ---- TRANSFER ---- */
-document.getElementById('trWorker').innerHTML = WORKERS.map(w =>
+document.getElementById('trWorker').innerHTML = ceoWorkers.map(w =>
   `<option value="${w.id}" data-brig="${w.brigade}">${w.ism} ${w.fam}</option>`).join('');
 document.getElementById('trTo').innerHTML = BRIGADES.map(b =>
   `<option value="${b.id}">${b.name} brigadasi</option>`).join('');
@@ -266,7 +267,7 @@ function renderCeoAll(){
   const q  = (document.getElementById('ceoSearch').value||'').toLowerCase();
   const fb = document.getElementById('ceoBrig').value;
   const fc = document.getElementById('ceoCountry').value;
-  const rows = WORKERS.filter(w => {
+  const rows = ceoWorkers.filter(w => {
     if(q && !(w.ism+' '+w.fam+w.passport).toLowerCase().includes(q)) return false;
     if(fb && w.brigade!==fb) return false;
     if(fc && w.country!==fc) return false;
@@ -279,7 +280,7 @@ function renderCeoAll(){
       <td style="display:flex;align-items:center;gap:8px">
         <div class="avatar sm" style="background:${avatarColor(w.id)}">${initials(w.ism,w.fam)}</div>
         <div>
-          <div style="font-weight:600;font-size:13px">${w.ism} ${w.fam}</div>
+          <div style="font-weight:600;font-size:13px"><a href="ishchi.html?id=${encodeURIComponent(w.id)}&from=ceo">${w.ism} ${w.fam}</a></div>
           <div style="font-size:10.5px;color:var(--steel-3)" class="mono">${w.passport}</div>
         </div>
       </td>
@@ -298,7 +299,7 @@ function renderCeoAll(){
       </td>
       <td>
         <div style="display:flex;gap:6px;flex-wrap:wrap">
-          <button class="btn ghost sm" onclick="toast('${w.ism} ${w.fam} profili')">Ko'rish</button>
+          <a class="btn ghost sm" href="ishchi.html?id=${encodeURIComponent(w.id)}&from=ceo">Ko'rish</a>
           <button class="btn sm" style="background:var(--steel-2);border:none" onclick="toast('O\\'tkazish oynasi ochildi','warn')">O'tkazish</button>
         </div>
       </td>
