@@ -32,6 +32,6 @@
     <div id="topbarSlot"></div>
     <div class="content"><section id="payroll"></section></div></div></div>
 <script src="assets/data.js"></script><script src="assets/app.js"></script>
-<script>mountShell('ishchi','profil','Profilim','Ish kunlari va oylik tarixi');</script>
+<script>const viewer=new URLSearchParams(location.search).get('from');const viewing=['ceo','hr','buxgalter'].includes(viewer)&&new URLSearchParams(location.search).has('id');mountShell(viewing?viewer:'ishchi',viewing?({ceo:'ishchilar',hr:'royxat',buxgalter:'ishchilar'}[viewer]):'profil',viewing?'Ishchi profili':'Profilim','Ish kunlari va oylik tarixi');if(viewing){const a=document.createElement('a');a.className='btn ghost sm';a.href=viewer+'.html';a.textContent='← Orqaga';document.getElementById('payroll').before(a);}</script>
 <script src="assets/qn.js"></script><script src="assets/payroll.js"></script><script src="assets/payroll-ui.js"></script></body>
 </html>
