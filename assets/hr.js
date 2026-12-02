@@ -134,6 +134,7 @@ const STAGE_INFO={
 };
 
 function stageInfoHtml(worker,key){
+ if(key==='all'){const ru=document.documentElement.lang==='ru';const names={karta:['Migratsion karta','Миграционная карта'],pasport:['Pasport','Паспорт'],sert:['Sertifikat','Сертификат'],royxat:['Ro‘yxatga olish','Регистрация'],med:['Tibbiy ko‘rik','Медосмотр'],sugurta:['Sug‘urta','Страховка'],patent:['Patent','Патент']};return `<tr class="stage-detail"><td colspan="4"><div class="stage-explainer"><div class="doc-checklist">${STG.map(k=>{const d=worker.steps[k]||{};return `<button type="button" class="doc-item" onclick="showStage('${worker.id}','${k}')"><span class="doc-icon ${d.done?'done':''}">${d.done?'✓':'○'}</span><span><b>${names[k]?.[ru?1:0]||k}</b><small>${d.done?(ru?'Оформлено':'Rasmiylashtirilgan'):(ru?'Ожидается':'Kutilmoqda')}</small></span><span>›</span></button>`}).join('')}</div><a class="btn ghost sm" href="profil.html?id=${encodeURIComponent(worker.id)}">${ru?'Открыть профиль':'Profilni ochish'}</a></div></td></tr>`;}
  const stage=worker.steps[key]||{},done=!!stage.done,exams=key==='sert'&&(stage.exam||[]);
  return `<tr class="stage-detail"><td colspan="4"><div class="stage-explainer">
   <div class="stage-explainer-head"><b>${NM[key]}</b><span class="chip ${done?'':'warn'}"><span class="dot"></span>${done?'Bajarilgan':'Hali boshlanmagan'}</span></div>
@@ -183,7 +184,7 @@ function renderFilters(){
 
 function renderWorkers(){
  renderFilters();
- const workers=S.ws.filter(workerMatches),labels={karta:'Karta',sert:'Sertifikat',royxat:"Ro'yxat",med:'Tibbiy ko‘rik',patent:'Patent'};
+ const workers=S.ws.filter(workerMatches),labels={karta:'Migratsion karta',pasport:'Pasport',sert:'Sertifikat',royxat:'Ro‘yxatga olish',med:'Tibbiy ko‘rik',sugurta:'Sug‘urta',patent:'Patent'};
  $('resultCount').textContent=`${workers.length} ta ishchi`;
  $('tb').innerHTML=workers.map(worker=>{
   const completed=STG.filter(key=>worker.steps[key]&&worker.steps[key].done).length;
@@ -201,7 +202,7 @@ function renderWorkers(){
   const brigade=worker.brig?brigName(worker.brig):'Hali biriktirilmagan';
   return `<tr class="worker-row" onclick="if(!event.target.closest('button,a'))location.href='profil.html?id=${encodeURIComponent(worker.id)}'">
    <td><a class="worker-link" href="profil.html?id=${encodeURIComponent(worker.id)}"><b>${worker.fam} ${worker.ism}</b></a><div class="sm2">${worker.pas||'Pasport kiritilmagan'} · ${worker.country||'Davlat kiritilmagan'}</div></td>
-   <td><div class="stage-steps">${stages}</div><div class="stage-progress">${completed}/5 bosqich bajarilgan</div></td>
+   <td><button type="button" class="doc-summary" aria-expanded="${openStage?.workerId===worker.id}" onclick="showStage('${worker.id}','all')"><span class="doc-summary-head"><b>${completed} / ${STG.length}</b><span>${completed===STG.length?'✓': '›'}</span></span><span class="doc-meter">${STG.map(k=>`<i class="${worker.steps[k]?.done?'done':''}"></i>`).join('')}</span><small>${document.documentElement.lang==='ru'?'Документы · Подробнее':'Hujjatlar · Batafsil'}</small></button></td>
    <td>${brigade}</td><td>${status}</td>
   </tr>${openStage&&openStage.workerId===worker.id?stageInfoHtml(worker,openStage.key):''}`;
  }).join('')||'<tr><td class="empty-cell" colspan="4">Mos ishchi topilmadi. Qidiruv yoki filtrlarni o‘zgartirib ko‘ring.</td></tr>';
