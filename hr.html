@@ -48,7 +48,7 @@
       .worker-filters .btn{width:100%}
       .stage-steps{min-width:290px}
     }
-  </style>
+  .doc-summary{display:grid;gap:7px;width:100%;min-width:145px;max-width:230px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:left;cursor:pointer;font:inherit}.doc-summary-head{display:flex;justify-content:space-between;align-items:center}.doc-summary small,.doc-item small{display:block;color:var(--steel-3);font-size:12px}.doc-meter{display:flex;gap:4px}.doc-meter i{height:6px;flex:1;background:var(--paper-2);border-radius:5px}.doc-meter i.done{background:#1877f2}.doc-checklist{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-bottom:14px}.doc-item{display:flex;align-items:center;gap:10px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px;text-align:left;cursor:pointer;font:inherit}.doc-item>span:nth-child(2){flex:1}.doc-icon{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--paper-2)}.doc-icon.done{background:#1877f2;color:white}.stage-detail td{background:var(--paper)!important}.stage-explainer{border-color:#1877f2}</style>
 <link rel="stylesheet" href="assets/preferences.css"><script defer src="assets/preferences.js"></script></head>
 <body>
   <div class="shell">
@@ -93,7 +93,7 @@
             <div class="tbl-wrap" style="border:none">
               <table style="width:100%;min-width:740px">
                 <thead>
-                  <tr><th>Ishchi</th><th>Bosqichlar — tafsilot uchun bosing</th><th>Brigada</th><th>Holati</th></tr>
+                  <tr><th>Ishchi</th><th>Hujjatlar</th><th>Brigada</th><th>Holati</th></tr>
                 </thead>
                 <tbody id="tb"></tbody>
               </table>
@@ -108,7 +108,7 @@
   <script src="assets/qn.js"></script>
   <script src="assets/hr.js"></script>
   <script>
-    render();demo();mountShell('hr','royxat','Ishchilar','Qidiruv, hujjat bosqichlari va ishchi profillari');
+    render();mountShell('hr','royxat','Ishchilar','Qidiruv, hujjat bosqichlari va ishchi profillari');
   </script>
 </body>
 </html>
