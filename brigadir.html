@@ -26,13 +26,13 @@
 .brigade-welcome .btn{flex:none}
 @media(max-width:600px){.brigade-welcome{padding:18px}.brigade-welcome h2{font-size:18px}}
 </style>
-<link rel="stylesheet" href="assets/preferences.css"><script defer src="assets/preferences.js"></script></head>
-<body>
+<link rel="stylesheet" href="assets/preferences.css"><script defer src="assets/preferences.js"></script><link rel="stylesheet" href="assets/payroll.css"></head>
+<body data-pay-role="brigadir">
 <div class="shell">
   <div id="sidebarSlot"></div>
   <div class="main">
     <div id="topbarSlot"></div>
-    <div class="content">
+    <div class="content"><section id="payroll"></section>
 
       <section class="brigade-welcome" aria-label="Brigada haqida">
         <div>
@@ -51,7 +51,7 @@
       </div>
 
       <!-- DAVOMAT -->
-      <div id="davomat" style="scroll-margin-top:70px;margin-bottom:24px">
+      <div id="old-davomat" hidden style="scroll-margin-top:70px;margin-bottom:24px">
         <div class="section-lbl">Bugungi davomat — 13.08.2026</div>
         <div class="card">
           <div class="card-head" style="flex-wrap:wrap;gap:10px">
@@ -125,7 +125,7 @@
       </div>
 
       <!-- ARXIV -->
-      <div id="arxiv" style="scroll-margin-top:70px">
+      <div id="arxiv" hidden style="scroll-margin-top:70px">
         <div class="section-lbl">Oylar arxivi</div>
         <div class="card">
           <div class="tbl-wrap" style="border:none">
@@ -275,5 +275,5 @@ document.getElementById('archiveBody').innerHTML = ARCHIVE_MONTHS.map(m => `
     <td><button class="btn ghost sm">Ko'rish</button></td>
   </tr>`).join('');
 </script>
-</body>
+<script src="assets/qn.js"></script><script src="assets/payroll.js"></script><script src="assets/payroll-ui.js"></script></body>
 </html>
