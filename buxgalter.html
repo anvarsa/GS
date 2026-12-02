@@ -8,79 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <style>
-/* ===== TOP BAR ===== */
-.topbar {
-  background: linear-gradient(135deg, #8F9A97 0%, #8F9A97 100%);
-  border-bottom: none;
-  padding: 14px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
-  color: white;
-}
-.topbar-left { display: flex; align-items: center; gap: 16px; }
-.topbar-right { display: flex; align-items: center; gap: 12px; }
-
-.month-selector {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 500;
-  font-size: 14px;
-  color: white;
-}
-.month-selector button {
-  background: rgba(255,255,255,0.2);
-  border: none;
-  width: 32px;
-  height: 32px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all .2s;
-  color: white;
-}
-.month-selector button:hover { background: rgba(255,255,255,0.3); }
-
-.icon-btn {
-  background: transparent;
-  border: none;
-  width: 36px;
-  height: 36px;
-  border-radius: 6px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 18px;
-  transition: all .2s;
-  position: relative;
-  color: white;
-}
-.icon-btn:hover { background: rgba(255,255,255,0.1); }
-
-.profile-section {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 4px 12px;
-  border-radius: 6px;
-  background: rgba(255,255,255,0.15);
-  color: white;
-}
-.profile-section .avatar { width: 32px; height: 32px; }
-.profile-info { font-size: 12px; }
-.profile-info .name { font-weight: 600; color: white; }
-.profile-info .role { color: rgba(255,255,255,0.8); font-size: 11px; }
-
+.month-selector{display:flex;align-items:center;gap:10px;margin-bottom:18px;color:var(--ink)}.month-selector button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;width:36px;height:36px;cursor:pointer}
 /* ===== DASHBOARD STATS ===== */
 .dashboard-header {
   margin-bottom: 20px;
@@ -162,8 +90,7 @@
   .side-panel { width: 100%; right: -100%; }
   .stat-cards { grid-template-columns: 1fr; }
   .brig-grid { grid-template-columns: repeat(2, 1fr); }
-  .topbar { flex-wrap: wrap; }
-  .topbar-left, .topbar-right { width: 100%; }
+
 }
 </style>
 <link rel="stylesheet" href="assets/preferences.css"><script defer src="assets/preferences.js"></script></head>
@@ -171,22 +98,7 @@
 <div class="shell">
   <div id="sidebarSlot"></div>
   <div class="main">
-    <!-- TOP BAR -->
-    <div class="topbar">
-      <div class="topbar-left">
-        <div class="month-selector">
-          <button onclick="prevMonth()">‹</button>
-          <span id="currentMonth" style="min-width: 140px;">Avgust 2026</span>
-          <button onclick="nextMonth()">›</button>
-        </div>
-      </div>
-      <div class="topbar-right">
-        <button class="icon-btn" onclick="toggleDarkMode()" title="Tungi mode">🌙</button>
-      </div>
-    </div>
-    
-    <div id="topbarSlot"></div>
-    <div class="content">
+    <div id="topbarSlot"></div><div class="content"><div class="month-selector"><button onclick="prevMonth()" aria-label="Previous month">‹</button><span id="currentMonth">Avgust 2026</span><button onclick="nextMonth()" aria-label="Next month">›</button></div>
 
       <!-- BRIGADLAR GRID VIEW -->
       <div id="brigadlarView" style="display:block">
@@ -348,17 +260,6 @@ function updateMonthDisplay(){
 function prevMonth(){ currentMonth.setMonth(currentMonth.getMonth() - 1); updateMonthDisplay(); renderDashboard(); }
 function nextMonth(){ currentMonth.setMonth(currentMonth.getMonth() + 1); updateMonthDisplay(); renderDashboard(); }
 updateMonthDisplay();
-
-// Dark mode with localStorage
-function toggleDarkMode(){
-  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-  const newTheme = isDark ? 'light' : 'dark';
-  document.documentElement.setAttribute('data-theme', newTheme);
-  localStorage.setItem('theme', newTheme);
-}
-// Load theme from localStorage
-const savedTheme = localStorage.getItem('theme') || 'light';
-document.documentElement.setAttribute('data-theme', savedTheme);
 
 // Brigadla detail sahifasiga o'tish
 function openBrigadaDetail(brigId){
