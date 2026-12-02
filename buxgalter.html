@@ -93,12 +93,12 @@
 
 }
 </style>
-<link rel="stylesheet" href="assets/preferences.css"><script defer src="assets/preferences.js"></script></head>
-<body>
+<link rel="stylesheet" href="assets/preferences.css"><script defer src="assets/preferences.js"></script><link rel="stylesheet" href="assets/payroll.css"></head>
+<body data-pay-role="buxgalter">
 <div class="shell">
   <div id="sidebarSlot"></div>
   <div class="main">
-    <div id="topbarSlot"></div><div class="content"><div class="month-selector"><button onclick="prevMonth()" aria-label="Previous month">‹</button><span id="currentMonth">Avgust 2026</span><button onclick="nextMonth()" aria-label="Next month">›</button></div>
+    <div id="topbarSlot"></div><div class="content"><section id="payroll"></section><details><summary>Avvalgi hisobotlar / Прежние отчёты</summary><div class="month-selector"><button onclick="prevMonth()" aria-label="Previous month">‹</button><span id="currentMonth">Avgust 2026</span><button onclick="nextMonth()" aria-label="Next month">›</button></div>
 
       <!-- BRIGADLAR GRID VIEW -->
       <div id="brigadlarView" style="display:block">
@@ -239,7 +239,7 @@
         </div>
       </div>
 
-    </div>
+    </details></div>
   </div>
 </div>
 
@@ -478,5 +478,5 @@ document.getElementById('chekBody').innerHTML = CHEKY.map(c => `
       : '<span class="chip warn"><span class="dot"></span>Kutilmoqda</span>'}</td>
   </tr>`).join('');
 </script>
-</body>
+<script src="assets/qn.js"></script><script src="assets/payroll.js"></script><script src="assets/payroll-ui.js"></script></body>
 </html>
