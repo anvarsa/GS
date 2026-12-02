@@ -105,7 +105,9 @@ function renderSidebar(role, activeKey){
     </nav>
     <div class="foot">
       <div class="id-tag" style="margin-bottom:10px;font-size:10px">${ic('id')}<b>${meta.name}</b></div>
-      <a href="index.html">${ic('log')} Chiqish</a>
+      <a href="index.html">${ic('home')} Demo bosh sahifasi</a>
+      <label for="demoRole" class="demo-role-label">Demo rolini almashtirish</label>
+      <select id="demoRole" aria-label="Demo rolini almashtirish">${Object.entries(ROLE_META).map(([key,value])=>`<option value="${key}" ${key===role?'selected':''}>${value.label}</option>`).join('')}</select>
     </div>
   </aside>`;
   return html;
@@ -149,12 +151,16 @@ function mountShell(role, activeKey, title, sub){
   sessionStorage.setItem('qnRole', role);
   // sidebar
   document.getElementById('sidebarSlot').outerHTML = renderSidebar(role, activeKey);
+  document.getElementById('demoRole').addEventListener('change', e => {
+    if (Object.hasOwn(ROLE_META,e.target.value)) location.href = e.target.value + '.html';
+  });
   // overlay
   document.body.insertAdjacentHTML('beforeend',
     '<div class="sidebar-overlay" id="sidebarOverlay"></div>');
   // topbar
   document.getElementById('topbarSlot').outerHTML = renderTopbar(title, sub);
 
+  document.getElementById('topbar').insertAdjacentHTML('afterend','<div class="demo-banner"><strong>DEMO</strong> Namunaviy ma’lumotlar · amallar serverga yuborilmaydi.</div>');
   const sidebar  = document.getElementById('sidebar');
   const overlay  = document.getElementById('sidebarOverlay');
   const menuBtn  = document.getElementById('menuBtn');
@@ -176,6 +182,17 @@ function mountShell(role, activeKey, title, sub){
     sidebar.classList.contains('open') ? closeSidebar() : openSidebar();
   });
   overlay.addEventListener('click', closeSidebar);
+  function syncNav(){
+    const links = [...sidebar.querySelectorAll('.nav a')];
+    const current = location.pathname.split('/').pop();
+    const exact = links.find(a=>a.getAttribute('href')===current+location.hash);
+    if(exact){links.forEach(a=>{a.classList.toggle('active',a===exact);if(a===exact)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}
+  }
+  syncNav();
+  window.addEventListener('hashchange',syncNav);
+  sidebar.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',closeSidebar));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSidebar();bellPanel.classList.remove('open');}});
+
 
   // swipe-to-close on mobile
   let touchStartX = 0;
@@ -204,6 +221,7 @@ function toast(msg, type='ok'){
     box-shadow:0 4px 16px rgba(0,0,0,.2); max-width:calc(100vw - 40px);
     transform:translateY(20px); opacity:0; transition:all .2s ease;
   `;
+  t.setAttribute('role','status');
   t.textContent = msg;
   document.body.appendChild(t);
   requestAnimationFrame(()=>{ t.style.transform='translateY(0)'; t.style.opacity='1'; });
