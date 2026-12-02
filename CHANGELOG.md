@@ -1,3 +1,11 @@
+# v3 — Frontend konsepsiyasi
+
+- Bosh sahifada ishchining qabuldan hisob-kitobgacha bo‘lgan yo‘li.
+- Bosh navigatsiya va aniq demo izohlari.
+- Oltita kabinet uchun yagona ko‘k-kulrang va amber dizayn, klaviatura fokusi va mobil oraliqlar.
+- GS brendi birlashtirildi, HR sahifasidagi mavjud bo‘lmagan bo‘lim havolalari olib tashlandi.
+- Backend va biznes qoidalari o‘zgartirilmadi. Brauzer sinovi hali bajarilmagan.
+
 # O‘zgarishlar tarixi
 
 ## Frontend v2 — 2026-12-02
