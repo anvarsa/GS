@@ -53,10 +53,7 @@ const NAV = {
   hr: [
     {sec:'HR'},
     {href:'hr.html',            key:'royxat',   icon:'users', label:"Ishchilar ro'yxati"},
-    {href:'hr.html#qoshish',   key:'qoshish',  icon:'plus',  label:'Yangi hodim'},
-    {href:'hr.html#hujjat',    key:'hujjat',   icon:'clip',  label:'Hujjatlar muddati'},
-    {sec:"Ko'rinish"},
-    {href:'hr.html#brigadlar', key:'brigadlar',icon:'build', label:'Brigadlar kesimi'},
+
   ],
   ceo: [
     {sec:'Umumiy'},
@@ -91,7 +88,7 @@ function renderSidebar(role, activeKey){
   let html = `
   <aside class="sidebar" id="sidebar">
     <div class="brand">
-      <div class="mark">QN</div>
+      <div class="mark">GS</div>
       <div class="name">Qurilish Nazorat</div>
       <div class="role">${meta.label}</div>
     </div>
@@ -160,7 +157,7 @@ function mountShell(role, activeKey, title, sub){
   // topbar
   document.getElementById('topbarSlot').outerHTML = renderTopbar(title, sub);
 
-  document.getElementById('topbar').insertAdjacentHTML('afterend','<div class="demo-banner"><strong>DEMO</strong> Namunaviy ma’lumotlar · amallar serverga yuborilmaydi.</div>');
+  document.getElementById('topbar').insertAdjacentHTML('afterend','<div class="demo-banner"><strong>DEMO</strong> Namunaviy ma’lumotlar · haqiqiy xodim ma’lumotlarini kiritmang. Amallar serverga yuborilmaydi.</div>');
   const sidebar  = document.getElementById('sidebar');
   const overlay  = document.getElementById('sidebarOverlay');
   const menuBtn  = document.getElementById('menuBtn');
