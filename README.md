@@ -15,3 +15,9 @@ Bu frontend prototipi, yakuniy mahsulot emas. Mavjud HTML/CSS/JavaScript demo uc
 Biznes jarayonlari, lavozimlar vakolatlari, obyektlar boshqaruvi, hisobotlar va ma’lumotlar oqimini loyiha egasi bilan aniqlashtirish. Shundan so‘ng texnik talablar va arxitektura tanlanadi.
 
 O‘zgarishlar: [CHANGELOG.md](CHANGELOG.md).
+
+## v3 — Ishchi hayot sikli
+
+HR (qabul va hujjatlar) → Ombor (ish kiyimi) → Brigadir (davomat va beton) → Buxgalter (oylik va qarzlar). Rahbar umumiy nazoratni, ishchi esa shaxsiy kabinetini ko‘radi. Bu dastlabki jarayon modeli, tasdiqlangan biznes talabi emas.
+
+Yagona vizual uslub barcha kabinetlarda qo‘llanadi. Mahalliy demo holati haqiqiy server integratsiyasi yoki autentifikatsiya emas.
