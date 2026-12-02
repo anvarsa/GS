@@ -1,3 +1,12 @@
+# v4 — Korporativ interfeys
+
+- RU/UZ til almashtirgich, rus tili standart.
+- Light/Dark rejim va brauzerda sozlamalarni saqlash.
+- Asosiy kabinetlar, login, bosh sahifa, xarajatlar va bildirishnomalarga umumiy sozlamalar ulandi.
+- Asosiy prototip bannerlari olib tashlandi.
+- Tarjima lug‘ati qisman: dinamik matnlar va barcha sahifalar bo‘yicha to‘liq lokalizatsiya hamda brauzer sinovi hali talab qilinadi.
+- Login haqiqiy autentifikatsiya emas, maydonlar faolsiz; kabinetlar ochiq. Real ma’lumot kiritilmasin.
+
 # v3 — Frontend konsepsiyasi
 
 - Bosh sahifada ishchining qabuldan hisob-kitobgacha bo‘lgan yo‘li.
