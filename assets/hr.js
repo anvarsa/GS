@@ -200,8 +200,8 @@ function renderWorkers(){
    return `<button type="button" class="stage-pill ${worker.steps[key]&&worker.steps[key].done?'complete':''} ${selected?'selected':''}" aria-label="${labels[key]} bosqichi tafsilotlari" aria-expanded="${!!selected}" onclick="showStage('${worker.id}','${key}')"><span>${index+1}</span>${labels[key]}</button>`;
   }).join('');
   const brigade=worker.brig?brigName(worker.brig):'Hali biriktirilmagan';
-  return `<tr class="worker-row" onclick="if(!event.target.closest('button,a'))location.href='profil.html?id=${encodeURIComponent(worker.id)}'">
-   <td><a class="worker-link" href="profil.html?id=${encodeURIComponent(worker.id)}"><b>${worker.fam} ${worker.ism}</b></a><div class="sm2">${worker.pas||'Pasport kiritilmagan'} · ${worker.country||'Davlat kiritilmagan'}</div></td>
+  return `<tr class="worker-row" onclick="if(!event.target.closest('button,a'))location.href='ishchi.html?id=${encodeURIComponent(worker.id)}&from=hr'">
+   <td><a class="worker-link" href="ishchi.html?id=${encodeURIComponent(worker.id)}&from=hr"><b>${worker.fam} ${worker.ism}</b></a> <a class="btn ghost sm" href="profil.html?id=${encodeURIComponent(worker.id)}" title="Hujjatlarni tahrirlash">✎</a><div class="sm2">${worker.pas||'Pasport kiritilmagan'} · ${worker.country||'Davlat kiritilmagan'}</div></td>
    <td><button type="button" class="doc-summary" aria-expanded="${openStage?.workerId===worker.id}" onclick="showStage('${worker.id}','all')"><span class="doc-summary-head"><b>${completed} / ${STG.length}</b><span>${completed===STG.length?'✓': '›'}</span></span><span class="doc-meter">${STG.map(k=>`<i class="${worker.steps[k]?.done?'done':''}"></i>`).join('')}</span><small>${document.documentElement.lang==='ru'?'Документы · Подробнее':'Hujjatlar · Batafsil'}</small></button></td>
    <td>${brigade}</td><td>${status}</td>
   </tr>${openStage&&openStage.workerId===worker.id?stageInfoHtml(worker,openStage.key):''}`;
